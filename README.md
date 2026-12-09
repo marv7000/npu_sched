@@ -6,6 +6,8 @@ The AMD Phoenix XDNA NPU is supposed to accelerate AI-related tasks, but it's ba
 
 Scheduling tasks!
 
+![npu_top preview](preview.png)
+
 ## How it works
 
 - `sched/scx_npu.bpf.c`: Basic BPF scheduler, running on its own. Follows the NPU's advice where it can.
