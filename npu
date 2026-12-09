@@ -1,0 +1,13 @@
+#!/bin/bash
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+IMAGE="${NPU_IMAGE:-npu-dev:iron}"
+MOUNTS=(-v "$HERE:$HERE")
+case "$PWD/" in "$HERE"/*) ;; *) MOUNTS+=(-v "$PWD:$PWD") ;; esac
+TTY=(); [ -t 0 ] && [ -t 1 ] && TTY=(-it)
+mkdir -p "$HERE/.npu-cache"
+exec docker run --rm "${TTY[@]}" --device /dev/accel/accel0 --ulimit memlock=-1 \
+  "${MOUNTS[@]}" -w "$PWD" \
+  --user "$(id -u):$(id -g)" --group-add "$(stat -c %g /dev/accel/accel0)" \
+  -e HOME=/tmp -e NPU_CACHE_HOME="$HERE/.npu-cache" \
+  "$IMAGE" "${@:-bash}"

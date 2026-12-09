@@ -1,0 +1,17 @@
+# Adds mlir-aie and Peano.
+FROM npu-dev:xrt
+
+ARG MLIR_AIE_TAG=v1.4.5
+ARG MLIR_AIE_VER=1.4.5
+
+RUN git clone --depth 1 --branch ${MLIR_AIE_TAG} https://github.com/Xilinx/mlir-aie.git /src/mlir-aie
+RUN python3 -m venv /opt/iron && /opt/iron/bin/pip install --upgrade pip wheel \
+       && /opt/iron/bin/pip install mlir_aie==${MLIR_AIE_VER} \
+       -f https://github.com/Xilinx/mlir-aie/releases/expanded_assets/${MLIR_AIE_TAG} \
+       && /opt/iron/bin/pip install -r /src/mlir-aie/utils/peano-requirements.txt \
+       && /opt/iron/bin/pip install -r /src/mlir-aie/python/requirements.txt
+
+ENV PATH=/opt/iron/bin:$PATH
+ENV PEANO_INSTALL_DIR=/opt/iron/lib/python3.12/site-packages/llvm-aie
+ENV PYTHONPATH=/opt/xilinx/xrt/python
+WORKDIR /work

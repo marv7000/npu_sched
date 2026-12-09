@@ -1,0 +1,5 @@
+/build*/
+/.npu-cache/
+/.cache/
+/docker/*.log
+__pycache__/
